@@ -79,7 +79,7 @@ const step=Math.min(15,(bh-28)/(items.length-1));items.forEach(([n,p],i)=>{const
 hit("browser","Browser",0,32,46,bh);
 /* view switches */
 btn("",160,32,13,view==="session"?ORANGE:STEEL);for(let i=0;i<3;i++)r("#000",163+i*3,35,1,5);btn("",174,32,13,view==="arr"?ORANGE:STEEL);for(let i=0;i<3;i++)r("#000",177,35+i*2,7,1);
-hit("session","Session view",158,31,15,13);hit("arr","Arrangement view",173,31,15,13);
+hit("toSession","Show Session view",158,31,15,13);hit("toArr","Show Arrangement view",173,31,15,13);
 const CH=92,DH=40,top=44,mixH=40,mixY=H-CH-DH-mixH-1,gridH=mixY-top-1,x0=47,cw=30;
 panel(x0,top,W-x0,gridH);
 if(view==="session"){
@@ -146,7 +146,7 @@ function meter(x,y,w,h,v){rr(x,y,w,h,1,"#e4e8ee","#77859a");if(v>0){const t=y+h-
 function slider(x,y,h,k){for(let t=2;t<h;t+=4){r("#7d8da3",x-3,y+t,2,.5);r("#7d8da3",x+3,y+t,2,.5)}rr(x,y,2,h,1,"#dfe4ea","#66758a");const ty=y+k;g.beginPath();g.moveTo(x-3.5,ty);g.lineTo(x+3.5,ty);g.lineTo(x+6,ty+3);g.lineTo(x+3.5,ty+6);g.lineTo(x-3.5,ty+6);g.closePath();g.fillStyle=grad(ty,6,[[0,"#fff"],[.49,"#e6eaf0"],[.51,"#c6d0dc"],[1,"#eef2f6"]]);g.fill();g.strokeStyle="#4d596b";g.lineWidth=.6;g.stroke()}
 function render(){g.setTransform(S,0,0,S,0,0);frame();g.translate(OX,OY);paint();stage.querySelectorAll("button").forEach(b=>b.remove());
 for(const h of hits){const b=document.createElement("button");b.dataset.s=h.id;b.setAttribute("aria-label",h.label);Object.assign(b.style,{left:(h.x+OX)/(W+OX*2)*100+"%",top:(h.y+OY)/(H+OY+OX)*100+"%",width:h.w/(W+OX*2)*100+"%",height:h.h/(H+OY+OX)*100+"%"});
-b.onclick=()=>{if(h.id==="win"||h.id==="mac"){mac=h.id==="mac";render();if(sec)draw();return}close();if(h.id==="session"||h.id==="arr")view=h.id;down=h.label;render();open(h.id)};stage.appendChild(b)}if(down){const h=hits.find(k=>k.label===down);if(h)select(h)}}
+b.onclick=()=>{if(h.id==="win"||h.id==="mac"){mac=h.id==="mac";render();if(sec)draw();return}close();if(h.id==="toSession"||h.id==="toArr"){view=h.id==="toArr"?"arr":"session";render();return}down=h.label;render();open(h.id)};stage.appendChild(b)}if(down){const h=hits.find(k=>k.label===down);if(h)select(h)}}
 function keys(s,whole){const[w,m]=s.split("~");return (mac&&m?m:w).split(" / ").map(c=>{const p=c.split("+");return p.map((k,i)=>{if(i<p.length-1||whole)k={C:mac?"Cmd":"Ctrl",A:mac?"Option":"Alt",S:"Shift"}[k]||k;if(k==="Plus")k="+";return k==="—"?k:`<kbd>${k}</kbd>`}).join("")}).join(" / ")}
 function draw(){const[title,gr]=D[sec];$("title").textContent=title+" Keyboard Shortcuts";
 $("chips").innerHTML=Object.keys(gr).map(n=>`<button aria-pressed="${n===tab}">${n}</button>`).join("");
